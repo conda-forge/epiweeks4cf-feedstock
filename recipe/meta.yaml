@@ -1,5 +1,6 @@
 {% set name = "epiweeks4cf" %}
-{% set version = "2.3.0" %}
+{% set version = "2.5.0" %}
+{% set python_min = "3.11" %}
 
 package:
   name: {{ name|lower }}
@@ -7,18 +8,19 @@ package:
 
 source:
 
-  url: https://pypi.org/packages/source/{{ name[0] }}/epiweeks/epiweeks-{{ version }}.tar.gz
-  sha256: 3c64ee0b217d0a03f0896fce3c35b73c848c3717790504893cb4eb61b9364bac
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/epiweeks/epiweeks-{{ version }}.tar.gz
+  sha256: 23c4804319ef07fa04ad8fba5df3beb8940ce6b01707d93f5fff628c5355e513
 
 build:
   noarch: python
   script: {{ PYTHON }} -m pip install . -vv
-  number: 1
+  number: 0
 
 requirements:
   host:
     - python {{ python_min }}
-    - setuptools >=51
+    - hatchling
+    - hatch-fancy-pypi-readme
     - pip
   run:
     - python >={{ python_min }}
